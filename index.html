@@ -158,8 +158,8 @@ footer a{color:#fff;text-decoration:none}
 <section class="band flow" id="como">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Do primeiro contato ao sistema rodando</h2>
-      <p>Implantação acompanhada de perto, com a equipe da fábrica envolvida desde o começo.</p>
+      <h2>Da implantação à auditoria dos processos</h2>
+      <p>Implantamos de acordo com a necessidade de cada cliente, acompanhamos as atividades no dia a dia e auditamos os processos implantados para garantir que continuem funcionando.</p>
     </div>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -230,12 +230,12 @@ const mods=[
 ['Assistente de reuniões','Grava a reunião, transcreve e responde perguntas quando chamada pelo nome.',['Áudio e texto salvos','Reconhece quem está falando','Resumo e pendências da reunião'],ic('<rect x="18" y="9" width="8" height="15" rx="4"/><path d="M13 21a9 9 0 0 0 18 0M22 30v5"/>','#00a3a7')]
 ];
 document.getElementById('mods').innerHTML=mods.map(m=>`<article class="mod${m[4]?' wide':''}">${m[3]}<h3>${m[0]}</h3><p>${m[1]}</p><ul>${m[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-const steps=[['Diagnóstico','Visita ou reunião online para entender linhas, equipamentos e como os chamados circulam hoje.'],['Configuração','Cadastramos linhas, máquinas, usuários e metas. Você valida as telas antes de usar.'],['Treinamento','Operadores, técnicos e gestores aprendem na prática, cada um com a sua tela.'],['Acompanhamento','Suporte e ajustes nas primeiras semanas, e novos módulos quando fizer sentido.']];
+const steps=[['Diagnóstico','Levantamos com a sua equipe o que precisa ser controlado, como o processo funciona hoje e onde estão as perdas.'],['Implantação sob medida','Configuramos os módulos de acordo com a necessidade do cliente e treinamos cada pessoa na sua tela.'],['Acompanhamento das atividades','Seguimos junto com a operação, conferindo os lançamentos e ajustando o que for preciso.'],['Auditoria dos processos','Auditamos periodicamente os processos implantados e entregamos um relatório com os pontos de melhoria.']];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<li><div class="dot">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
 const seg=[['Indústria de transformação','Linhas de produção, envase e embalagem.'],['Qualquer segmento','Toda planta com equipamentos, equipes e metas.'],['Empresas de manutenção','Controle de OS para vários clientes.'],['Gestão administrativa','Contratos, reuniões e relatórios.']];
 document.getElementById('seg').innerHTML=seg.map(s=>`<div><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
 const ck='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#00ccd0" opacity=".22"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#00a3a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const checks=[['Acesso de qualquer lugar','Sistema na nuvem, sem servidor na fábrica e sem instalar programa.'],['Instalável como aplicativo','Vira um ícone na tela do celular do operador (PWA).'],['Telas pensadas para o operador','Poucos campos, botões grandes, linguagem do dia a dia.'],['Dados seus, exportáveis','Relatórios e históricos podem ser exportados quando você quiser.'],['Evolui com a operação','Novos módulos e ajustes sem trocar de sistema.']];
+const checks=[['Acesso de qualquer lugar','Sistema na nuvem, sem servidor na fábrica e sem instalar programa.'],['Instalável como aplicativo','Vira um ícone na tela do celular do operador (PWA).'],['Telas pensadas para o operador','Poucos campos, botões grandes, linguagem do dia a dia.'],['Dados seus, exportáveis','Relatórios e históricos podem ser exportados quando você quiser.'],['Auditoria contínua','Os processos implantados são auditados para não voltarem ao jeito antigo.'],['Evolui com a operação','Novos módulos e ajustes sem trocar de sistema.']];
 document.getElementById('checks').innerHTML=checks.map(c=>`<li>${ck}<div><b>${c[0]}</b><span>${c[1]}</span></div></li>`).join('');
 document.getElementById('chips').innerHTML=mods.map((m,i)=>`<label for="m${i}"><input type="checkbox" id="m${i}" value="${esc(m[0])}">${m[0]}</label>`).join('');
 const f=document.getElementById('f'),ok=document.getElementById('ok'),err=document.getElementById('err');
