@@ -52,6 +52,13 @@ a{color:inherit}
 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
 .mod svg{width:44px;height:44px}
+.mod.wide{grid-column:1/-1;background:var(--navy);color:#fff;border-color:var(--navy);grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr);gap:10px 28px;align-items:start}
+.mod.wide p{color:#d3e3f4}
+.mod.wide ul{color:#d3e3f4;margin:0;grid-row:1/span 2;grid-column:3}
+.mod.wide svg{grid-row:1/span 2}
+.mod.wide h3{font-size:22px;color:#fff}
+.mod.wide h3::after{content:"Novo";margin-left:10px;font:700 13px "Red Hat Text",sans-serif;background:var(--sun);color:var(--navy);padding:2px 8px;border-radius:99px;vertical-align:middle}
+.mod.wide p{grid-column:2}
 .mod p{color:var(--soft)}
 .mod ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
 .flow{background:#00ccd0;color:#04387a}
@@ -96,7 +103,7 @@ footer{background:#022654;color:#b9d0ea;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer a{color:#fff;text-decoration:none}
 @media(max-width:980px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}.steps li:nth-child(2)::before{display:none}}
-@media(max-width:820px){.hero .top,.sec-head,.why,.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero .top,.sec-head,.why,.cgrid{grid-template-columns:minmax(0,1fr)}.mod.wide{grid-template-columns:minmax(0,1fr)}.mod.wide svg,.mod.wide ul,.mod.wide p{grid-row:auto;grid-column:auto}}
 @media(max-width:600px){.nav ul{margin:0;width:100%}.nav ul a{padding:8px 10px}.mods,.seg,.row2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps li::before{display:none}.stats b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -122,7 +129,7 @@ footer a{color:#fff;text-decoration:none}
     <div class="top">
       <div>
         <h1>Gestão da sua fábrica em tempo real, do chamado à produção</h1>
-        <p class="lead" style="margin-top:18px">A Lysi desenvolve sistemas web para manutenção, ordens de serviço e controle de produção. Sua equipe abre chamados pelo celular, a gestão acompanha tudo em um painel.</p>
+        <p class="lead" style="margin-top:18px">A Lysi desenvolve sistemas web para manutenção, ordens de serviço, controle de produção e de perdas. Sua equipe abre chamados pelo celular, a gestão acompanha tudo em um painel.</p>
         <div class="cta">
           <a class="btn pri" href="#contato">Solicitar demonstração</a>
           <a class="btn sec" href="#solucoes">Ver soluções</a>
@@ -214,6 +221,7 @@ footer a{color:#fff;text-decoration:none}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(p,c)=>`<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="${c}" opacity=".16"/><g fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
 const mods=[
+['Perdas em processo e mão de obra ociosa','Rastreia onde o material se perde e quando a equipe fica parada, mostra quanto isso custa e acompanha cada ajuste até a perda cair.',['Perdas de material por linha, etapa e causa','Horas ociosas por equipe e motivo: falta de material, máquina parada, setup, espera','Custo em R$ e ranking das maiores causas','Plano de ajuste com responsável e prazo','Comparação antes e depois de cada ajuste'],ic('<path d="M10 14h24l-4 8H14z"/><path d="M22 22v6"/><circle cx="22" cy="32" r="2.5"/><path d="M30 28l4 4M34 28l-4 4"/>','#5fae0e'),1],
 ['Manutenção (CMMS)','Plano preventivo, histórico por equipamento e controle de peças.',['Preventivas com aviso de vencimento','Histórico e custo por máquina','MTBF e MTTR calculados'],ic('<circle cx="22" cy="22" r="6"/><path d="M22 10v4M22 30v4M10 22h4M30 22h4M13.5 13.5l2.8 2.8M27.7 27.7l2.8 2.8M13.5 30.5l2.8-2.8M27.7 16.3l2.8-2.8"/>','#04387a')],
 ['Chamados e ordens de serviço','O operador abre o chamado pelo celular e a OS sai numerada, pronta para imprimir.',['Linha, defeito e impacto na produção','Numeração sequencial automática','Login de técnico e administrador'],ic('<rect x="13" y="10" width="18" height="24" rx="3"/><path d="M17 17h10M17 22h10M17 27h6"/>','#5fae0e')],
 ['Produção previsto x realizado','Metas diárias por linha e Curva S do mês, para saber cedo se a meta vai fechar.',['Lançamento por turno','Curva S por linha','Desvio destacado no painel'],ic('<path d="M10 32h24M12 28c6 0 8-14 20-16"/><circle cx="32" cy="12" r="2"/>','#00a3a7')],
@@ -221,7 +229,7 @@ const mods=[
 ['Visão computacional','Câmera IP identifica a embalagem que passa na linha e confere com o produto programado.',['Reconhecimento por cor e formato','Alerta de produto trocado','Contagem automática'],ic('<rect x="9" y="15" width="20" height="14" rx="3"/><path d="M29 20l6-3v10l-6-3"/><circle cx="19" cy="22" r="3"/>','#5fae0e')],
 ['Assistente de reuniões','Grava a reunião, transcreve e responde perguntas quando chamada pelo nome.',['Áudio e texto salvos','Reconhece quem está falando','Resumo e pendências da reunião'],ic('<rect x="18" y="9" width="8" height="15" rx="4"/><path d="M13 21a9 9 0 0 0 18 0M22 30v5"/>','#00a3a7')]
 ];
-document.getElementById('mods').innerHTML=mods.map(m=>`<article class="mod">${m[3]}<h3>${m[0]}</h3><p>${m[1]}</p><ul>${m[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('mods').innerHTML=mods.map(m=>`<article class="mod${m[4]?' wide':''}">${m[3]}<h3>${m[0]}</h3><p>${m[1]}</p><ul>${m[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 const steps=[['Diagnóstico','Visita ou reunião online para entender linhas, equipamentos e como os chamados circulam hoje.'],['Configuração','Cadastramos linhas, máquinas, usuários e metas. Você valida as telas antes de usar.'],['Treinamento','Operadores, técnicos e gestores aprendem na prática, cada um com a sua tela.'],['Acompanhamento','Suporte e ajustes nas primeiras semanas, e novos módulos quando fizer sentido.']];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<li><div class="dot">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
 const seg=[['Argamassas e rejuntes','Linhas de mistura, ensaque e silos.'],['Indústria em geral','Qualquer planta com equipamentos e metas.'],['Empresas de manutenção','Controle de OS para vários clientes.'],['Gestão administrativa','Contratos, reuniões e relatórios.']];
